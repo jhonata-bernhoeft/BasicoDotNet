@@ -100,5 +100,29 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<object> DeleteAviso([FromRoute] int id, CancellationToken cancellationToken)
             => await Mediator.Send(new DeleteAvisoRequest { Id = id }, cancellationToken);
+
+        /// <summary>
+        /// Retorna apenas os avisos que foram excluídos (Lixeira).
+        /// </summary>
+        /// <param name="cancellationToken">Token de cancelamento.</param>
+        /// <returns>Lista de avisos inativos.</returns>
+        [HttpGet("inativos")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<IEnumerable<GetAvisosResponse>>))]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<object> GetAvisosInativos(CancellationToken cancellationToken)
+            => await Mediator.Send(new GetAvisosInativosRequest(), cancellationToken);
+
+        /// <summary>
+        /// Reativa um aviso anteriormente excluído.
+        /// </summary>
+        /// <param name="id">Identificador do aviso.</param>
+        /// <param name="cancellationToken">Token de cancelamento.</param>
+        /// <returns>Sucesso da operação.</returns>
+        [HttpPatch("{id}/reativar")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<bool>))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> ReativarAviso([FromRoute] int id, CancellationToken cancellationToken)
+            => await Mediator.Send(new ReativarAvisoRequest { Id = id }, cancellationToken);
     }
 }

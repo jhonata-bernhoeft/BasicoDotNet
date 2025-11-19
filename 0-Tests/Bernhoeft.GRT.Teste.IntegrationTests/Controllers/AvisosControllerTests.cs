@@ -30,16 +30,32 @@ namespace Bernhoeft.GRT.Teste.IntegrationTests.Controllers.v1
         [Fact(DisplayName = "Deve realizar o fluxo completo de CRUD do Aviso")]
         public async Task Deve_Realizar_CRUD_Completo()
         {
+            // 1. Criação
             var avisoCriado = await ExecutarCriacaoDeAviso();
 
+            // 2. Busca
             await ExecutarBuscaPorId(avisoCriado.Id, avisoCriado.Titulo);
 
+            // 3. Edição
             await ExecutarAtualizacaoDoAviso(avisoCriado.Id);
 
+            // 4. Exclusão
             await ExecutarExclusaoDoAviso(avisoCriado.Id);
 
+            // 5. Verificação da Exclusão
             await VerificarSeAvisoFoiRemovido(avisoCriado.Id);
+
+            // 6. Verificação na Lixeira
+            await VerificarSeAvisoEstaNaLixeira(avisoCriado.Id);
+
+            // 7. Reativação
+            await ExecutarReativacaoDoAviso(avisoCriado.Id);
+
+            // 8. Verificação final
+            await ExecutarBuscaPorId(avisoCriado.Id, avisoCriado.Titulo);
         }
+
+        #region Passos do Cenário
 
         private async Task<GetAvisosResponse> ExecutarCriacaoDeAviso()
         {
@@ -98,5 +114,30 @@ namespace Bernhoeft.GRT.Teste.IntegrationTests.Controllers.v1
             var response = await _client.GetAsync($"/api/v1/avisos/{id}");
             response.StatusCode.Should().Be(HttpStatusCode.NotFound);
         }
+
+        private async Task VerificarSeAvisoEstaNaLixeira(int id)
+        {
+            var response = await _client.GetAsync("/api/v1/avisos/inativos");
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+            var result = await response.Content.ReadFromJsonAsync<ResponseWrapper<IEnumerable<GetAvisosResponse>>>(_jsonOptions);
+
+            var itemNaLixeira = result.Dados.FirstOrDefault(x => x.Id == id);
+            itemNaLixeira.Should().NotBeNull("o aviso deletado deve aparecer na lista de inativos.");
+            itemNaLixeira.Ativo.Should().BeFalse();
+        }
+
+        private async Task ExecutarReativacaoDoAviso(int id)
+        {
+            var request = new HttpRequestMessage(HttpMethod.Patch, $"/api/v1/avisos/{id}/reativar");
+
+            var response = await _client.SendAsync(request);
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+            var result = await response.Content.ReadFromJsonAsync<ResponseWrapper<bool>>(_jsonOptions);
+            result.Dados.Should().BeTrue("a reativação deve retornar true.");
+        }
+
+        #endregion
     }
 }

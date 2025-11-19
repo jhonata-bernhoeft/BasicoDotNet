@@ -25,5 +25,19 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Re
             var query = tracking is TrackingBehavior.NoTracking ? Set.AsNoTrackingWithIdentityResolution() : Set;
             return query.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
         }
+
+        public Task<List<AvisoEntity>> ObterAvisosInativosAsync(CancellationToken cancellationToken = default)
+        {
+            return Set.AsNoTracking()
+                      .IgnoreQueryFilters()
+                      .Where(x => !x.Ativo)
+                      .ToListAsync(cancellationToken);
+        }
+
+        public Task<AvisoEntity?> ObterPorIdIgnorandoFiltrosAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return Set.IgnoreQueryFilters()
+                      .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
     }
 }
