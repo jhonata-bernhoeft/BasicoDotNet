@@ -21,15 +21,20 @@ namespace Microsoft.Extensions.DependencyInjection
                            var dbSet = context.Set<AvisoEntity>();
                            if (!await dbSet.AnyAsync(cancellationToken))
                            {
+                               var dataCriacao = DateTime.UtcNow;
                                dbSet.Add(new()
                                {
                                    Titulo = "Titulo 1",
                                    Mensagem = "Mensagem 1",
+                                   DataCriacao = dataCriacao,
+                                   Ativo = true
                                });
                                dbSet.Add(new()
                                {
                                    Titulo = "Titulo 2",
                                    Mensagem = "Mensagem 2",
+                                   DataCriacao = dataCriacao,
+                                   Ativo = true
                                });
                                await context.SaveChangesAsync(cancellationToken);
                            }
