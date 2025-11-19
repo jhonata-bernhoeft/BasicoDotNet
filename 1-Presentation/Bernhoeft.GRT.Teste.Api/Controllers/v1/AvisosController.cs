@@ -1,4 +1,5 @@
-﻿using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
+﻿using Bernhoeft.GRT.Teste.Application.Requests.Commands.v1;
+using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Queries.v1;
 
 namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
@@ -44,5 +45,60 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<object> GetAvisos(CancellationToken cancellationToken)
             => await Mediator.Send(new GetAvisosRequest(), cancellationToken);
+
+        /// <summary>
+        /// Retorna os detalhes de um aviso específico consultado pelo ID.
+        /// </summary>
+        /// <param name="id">Identificador único do aviso.</param>
+        /// <param name="cancellationToken">Token de cancelamento da operação.</param>
+        /// <returns>Os dados do aviso solicitado.</returns>
+        [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> GetAviso([FromRoute] int id, CancellationToken cancellationToken)
+            => await Mediator.Send(new GetAvisoByIdRequest { Id = id }, cancellationToken);
+
+        /// <summary>
+        /// Cria um novo aviso na base de dados.
+        /// </summary>
+        /// <param name="request">Objeto contendo Título e Mensagem do novo aviso.</param>
+        /// <param name="cancellationToken">Token de cancelamento da operação.</param>
+        /// <returns>O aviso recém-criado com seus dados completos.</returns>
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<object> CreateAviso([FromBody] CreateAvisoRequest request, CancellationToken cancellationToken)
+            => await Mediator.Send(request, cancellationToken);
+
+        /// <summary>
+        /// Atualiza a mensagem de um aviso existente. O título não é alterado.
+        /// </summary>
+        /// <param name="id">Identificador do aviso a ser atualizado.</param>
+        /// <param name="request">Objeto contendo a nova mensagem.</param>
+        /// <param name="cancellationToken">Token de cancelamento da operação.</param>
+        /// <returns>O aviso com os dados atualizados.</returns>
+        [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> UpdateAviso([FromRoute] int id, [FromBody] UpdateAvisoRequest request, CancellationToken cancellationToken)
+        {
+            request.Id = id;
+            return await Mediator.Send(request, cancellationToken);
+        }
+
+        /// <summary>
+        /// Realiza a exclusão lógica (Soft Delete) de um aviso, tornando-o inativo.
+        /// </summary>
+        /// <param name="id">Identificador do aviso a ser removido.</param>
+        /// <param name="cancellationToken">Token de cancelamento da operação.</param>
+        /// <returns>Verdadeiro se a operação foi realizada com sucesso.</returns>
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<bool>))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> DeleteAviso([FromRoute] int id, CancellationToken cancellationToken)
+            => await Mediator.Send(new DeleteAvisoRequest { Id = id }, cancellationToken);
     }
 }
