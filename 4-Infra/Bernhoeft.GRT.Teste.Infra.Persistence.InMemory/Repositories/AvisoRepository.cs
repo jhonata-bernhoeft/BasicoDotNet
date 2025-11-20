@@ -30,8 +30,12 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Re
 
         public Task<List<AvisoEntity>> ObterTodosAvisosAsync(TrackingBehavior tracking = TrackingBehavior.Default, CancellationToken cancellationToken = default)
         {
-            var query = tracking is TrackingBehavior.NoTracking ? Set.AsNoTrackingWithIdentityResolution() : Set;
-            return query.ToListAsync();
+            var query = tracking is TrackingBehavior.NoTracking
+            ? Set.AsNoTrackingWithIdentityResolution() : Set;
+            
+            return query
+                .Where(x => x.Ativo)
+                .ToListAsync(cancellationToken);
         }
 
         public Task<AvisoEntity> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
