@@ -36,8 +36,8 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Ma
                 .HasColumnName(@"data_criacao")
                 .HasColumnType("datetime")
                 .IsRequired();
-            builder.Property(x => x.DataExpiracao)
-                .HasColumnName(@"data_expiracao")
+            builder.Property(x => x.DataEdicao)
+                .HasColumnName(@"data_edicao")
                 .HasColumnType("datetime")
                 .IsRequired(false);
 
