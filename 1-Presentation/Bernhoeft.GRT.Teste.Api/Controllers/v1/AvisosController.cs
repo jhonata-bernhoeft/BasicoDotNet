@@ -18,7 +18,7 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         /// <summary>
         /// Retorna um Aviso por ID.
         /// </summary>
-        /// <param name="request"></param>
+        /// <param name="id">Identificador do Aviso.</param>
         /// <param name="cancellationToken"></param>
         /// <returns>Aviso.</returns>
         /// <response code="200">Sucesso.</response>
@@ -29,9 +29,9 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         //[JwtAuthorize(Roles = AuthorizationRoles.CONTRACTLAYOUT_SISTEMA_AVISO_PESQUISAR)]
-        public async Task<object> GetAviso([FromQuery] GetAvisoByIdRequest request, CancellationToken cancellationToken)
-            => await Mediator.Send(request, cancellationToken);
-
+        public async Task<object> GetAviso([FromRoute] int id, CancellationToken cancellationToken)
+            => await Mediator.Send(new GetAvisoByIdRequest(id), cancellationToken);
+        //TODO: Fazer o cath de exceção de dados inválidos.
         /// <summary>
         /// Retorna Todos os Avisos Cadastrados para Tela de Edição.
         /// </summary>
