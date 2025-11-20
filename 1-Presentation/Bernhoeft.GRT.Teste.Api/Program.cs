@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using Unchase.Swashbuckle.AspNetCore.Extensions.Extensions;
+using Bernhoeft.GRT.Teste.Api.Validators.v1;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -83,13 +84,13 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 // Configurando o MediatR.
-builder.Services.AddMediatR(options => options.RegisterServicesFromAssemblyContaining<GetAvisosRequest>());
+builder.Services.AddMediatR(options => options.RegisterServicesFromAssemblyContaining<GetAvisosPorIdRequest>());
 
 // Adicionar Context de Conexão com Banco de Dados SqlServer GRT.
 builder.Services.AddDbContext();
 
 // Outros Serviços.
-builder.Services.RegisterServicesFromAssemblyContaining<GetAvisosRequest>();
+builder.Services.RegisterServicesFromAssemblyContaining<GetAvisosPorIdRequest>();
 
 // Adicionando Fluent Validation.
 ValidatorOptions.Global.DefaultClassLevelCascadeMode = CascadeMode.Stop;
@@ -97,7 +98,14 @@ ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("pt-BR");
 builder.Services.AddFluentValidationAutoValidation(options => options.DisableDataAnnotationsValidation = true)
                 .AddFluentValidationClientsideAdapters()
-                .AddValidatorsFromAssemblyContaining<GetAvisosRequest>();
+                .AddValidatorsFromAssemblyContaining<GetAvisoRequestValidator>()
+                .AddValidatorsFromAssemblyContaining<PostAvisoRequestValidator>()
+                .AddValidatorsFromAssemblyContaining<PutAvisoRequestValidator>()
+                .AddValidatorsFromAssemblyContaining<DeleteAvisoRequestValidator>()
+                .AddValidatorsFromAssemblyContaining<GetAvisosPorIdRequest>()
+                .AddValidatorsFromAssemblyContaining<PostAvisosRequest>()
+                .AddValidatorsFromAssemblyContaining<PutAvisosPorIdRequest>()
+                .AddValidatorsFromAssemblyContaining<DeleteAvisosPorIdRequest>();
 builder.Services.AddFluentValidationRulesToSwagger();
 
 // Configure Some Options

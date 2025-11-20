@@ -1,4 +1,6 @@
-﻿using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
+﻿using System.Threading;
+using Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Interfaces.Repositories;
+using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Queries.v1;
 
 namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
@@ -39,10 +41,51 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         /// <returns>Lista com Todos os Avisos.</returns>
         /// <response code="200">Sucesso.</response>
         /// <response code="204">Sem Avisos.</response>
+        /// <summary>
+        /// Retorna todos os avisos cadastrados para tela de edição.
+        /// </summary>
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<IEnumerable<GetAvisosResponse>>))]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<object> GetAvisos(CancellationToken cancellationToken)
             => await Mediator.Send(new GetAvisosRequest(), cancellationToken);
+        /// <summary>
+        /// Retorna avisos por id e ativos.
+        /// </summary>
+        [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<object> GetAvisosPorId([FromRoute] int id, CancellationToken cancellationToken)
+        {
+            var request = new GetAvisosPorIdRequest { Id = id };
+            return await Mediator.Send(request, cancellationToken);
+        }
+        /// <summary>
+        /// Criar avisos.
+        /// </summary>
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<object> CriarAvisos(PostAvisosRequest request, CancellationToken cancellationToken)
+            => await Mediator.Send(request, cancellationToken);
+        /// <summary>
+        /// Editar aviso por ID.
+        /// </summary>
+        [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<object> AlterarAvisosPorId(PutAvisosPorIdRequest request, CancellationToken cancellationToken)
+            => await Mediator.Send(request, cancellationToken);
+        /// <summary>
+        /// Inativar um aviso por id.
+        /// </summary>
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IDocumentationRestResult<GetAvisosResponse>))]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public async Task<object> DeleteAvisosPorId([FromRoute] int id, CancellationToken cancellationToken)
+        {
+            var request = new DeleteAvisosPorIdRequest { id = id };
+            return await Mediator.Send(request, cancellationToken);
+        }
     }
 }
