@@ -12,7 +12,6 @@ namespace Bernhoeft.GRT.Teste.Application.Responses.Commands.v1
         public static implicit operator DeleteAvisoResponse(AvisoEntity entity) => new()
         {
             Id = entity.Id,
-            Ativo = entity.Ativo,
             Titulo = entity.Titulo,
             Mensagem = entity.Mensagem
         };
