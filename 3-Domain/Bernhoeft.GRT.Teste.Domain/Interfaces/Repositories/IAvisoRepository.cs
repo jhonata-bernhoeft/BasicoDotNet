@@ -6,6 +6,7 @@ namespace Bernhoeft.GRT.ContractWeb.Domain.SqlServer.ContractStore.Interfaces.Re
 {
     public interface IAvisoRepository : IRepository<AvisoEntity>
     {
+        Task CriarAsync(AvisoEntity entity,  CancellationToken cancellationToken = default);
         Task<List<AvisoEntity>> ObterTodosAvisosAsync(TrackingBehavior tracking = TrackingBehavior.Default, CancellationToken cancellationToken = default);
         Task<AvisoEntity> ObterPorIdAsync(int id, CancellationToken cancellationToken = default);
     }

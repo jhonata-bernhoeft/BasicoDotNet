@@ -1,5 +1,7 @@
 ﻿using Bernhoeft.GRT.Teste.Application.Requests.Queries.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Queries.v1;
+using Bernhoeft.GRT.Teste.Application.Requests.Commands.v1;
+using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
 
 namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
 {
@@ -15,15 +17,29 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
     [ProducesResponseType(StatusCodes.Status500InternalServerError, Type = null)]
     public class AvisosController : RestApiController
     {
+        ///<summary>
+        /// Cria um novo Aviso.
+        /// </summary>
+        /// <param titulo="request">Titulo.</param>
+        /// <param conteudo="request">Conteudo.</param>
+        /// <returns>Resultado da criação do Aviso.</returns>
+        /// <response code="201">Aviso criado com sucesso.</response>
+        /// <response code="400">Dados Inválidos.</response>
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(CreateAvisoResponse))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<object> CreateAviso([FromBody]CreateAvisoCommand command, CancellationToken cancellationToken)
+            => await Mediator.Send(command, cancellationToken);
+        
         /// <summary>
         /// Retorna um Aviso por ID.
         /// </summary>
         /// <param name="id">Identificador do Aviso.</param>
         /// <param name="cancellationToken"></param>
         /// <returns>Aviso.</returns>
-        /// <response code="200">Sucesso.</response>
-        /// <response code="400">Dados Inválidos.</response>
-        /// <response code="404">Aviso Não Encontrado.</response>
+        // <response code="200">Sucesso.</response>
+        // <response code="400">Dados Inválidos.</response>
+        // <response code="404">Aviso Não Encontrado.</response>
         [HttpGet("{id}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(GetAvisoByIdResponse))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
