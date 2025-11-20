@@ -2,6 +2,8 @@
 using Bernhoeft.GRT.Teste.Application.Responses.Queries.v1;
 using Bernhoeft.GRT.Teste.Application.Requests.Commands.v1;
 using Bernhoeft.GRT.Teste.Application.Responses.Commands.v1;
+using FluentValidation;
+using System.Linq;
 
 namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
 {
@@ -46,8 +48,24 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         //[JwtAuthorize(Roles = AuthorizationRoles.CONTRACTLAYOUT_SISTEMA_AVISO_PESQUISAR)]
         public async Task<object> GetAviso([FromRoute] int id, CancellationToken cancellationToken)
-            => await Mediator.Send(new GetAvisoByIdRequest(id), cancellationToken);
-        //TODO: Fazer o cath de exceção de dados inválidos.
+        {
+            try
+            {
+                return await Mediator.Send(new GetAvisoByIdRequest(id), cancellationToken);
+            }
+            catch (ValidationException ex)
+            {
+                var messages = ex.Errors?
+                    .Select(e => e.ErrorMessage)
+                    .Where(m => !string.IsNullOrWhiteSpace(m))
+                    .ToArray();
+
+                if (messages is null || messages.Length == 0)
+                    messages = new[] { "Dados inválidos." };
+
+                return BadRequest(new { Mensagens = messages });
+            }
+        }
         /// <summary>
         /// Retorna Todos os Avisos Cadastrados para Tela de Edição.
         /// </summary>
