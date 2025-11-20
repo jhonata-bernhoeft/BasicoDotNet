@@ -6,7 +6,6 @@ public class GetAvisoByIdRequestValidator : AbstractValidator<GetAvisoByIdReques
     public GetAvisoByIdRequestValidator()
     {
         RuleFor(x => x.Id)
-            .GreaterThan(0)
-            .WithMessage("O Id deve ser maior que zero.");
+            .GreaterThan(0).WithMessage("O Id deve ser maior que zero.");
     }
 }

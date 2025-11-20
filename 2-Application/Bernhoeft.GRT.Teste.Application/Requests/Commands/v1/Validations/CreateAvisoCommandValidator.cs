@@ -10,6 +10,7 @@ namespace Bernhoeft.GRT.Teste.Application.Requests.Commands.v1.Validations;
                 .MaximumLength(50).WithMessage("O título deve ter no máximo 50 caracteres.");
 
             RuleFor(x => x.Mensagem)
-                .NotEmpty().WithMessage("A mensagem é obrigatória.");
+                .NotEmpty().WithMessage("A mensagem é obrigatória.")
+                .MaximumLength(500).WithMessage("A mensagem deve ter no máximo 500 caracteres.");
         }
     }

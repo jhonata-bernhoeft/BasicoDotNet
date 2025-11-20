@@ -22,6 +22,12 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Re
             await ((DbContext)Context).SaveChangesAsync(cancellationToken);
         }
 
+        public async Task AtualizarAsync(AvisoEntity entity, CancellationToken cancellationToken = default)
+        {
+            Update(entity);
+            await ((DbContext)Context).SaveChangesAsync(cancellationToken);
+        }
+
         public Task<List<AvisoEntity>> ObterTodosAvisosAsync(TrackingBehavior tracking = TrackingBehavior.Default, CancellationToken cancellationToken = default)
         {
             var query = tracking is TrackingBehavior.NoTracking ? Set.AsNoTrackingWithIdentityResolution() : Set;

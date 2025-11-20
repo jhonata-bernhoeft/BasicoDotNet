@@ -33,6 +33,21 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         public async Task<object> CreateAviso([FromBody]CreateAvisoCommand command, CancellationToken cancellationToken)
             => await Mediator.Send(command, cancellationToken);
         
+        ///<summary>
+        /// Atualiza um Aviso existente.
+        /// </summary>
+        /// <param titulo="request">Dados para atualização do Aviso.</param>
+        /// <returns>Resultado da atualização do Aviso.</returns>
+        /// <response code="200">Aviso atualizado com sucesso.</response>
+        /// <response code="400">Dados Inválidos.</response>
+        /// <response code="404">Aviso Não Encontrado.</response>
+        [HttpPut]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UpdateAvisoResponse))]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> UpdateAviso([FromBody]UpdateAvisoCommand command, CancellationToken cancellationToken)
+            => await Mediator.Send(command, cancellationToken);
+
         /// <summary>
         /// Retorna um Aviso por ID.
         /// </summary>

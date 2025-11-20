@@ -7,6 +7,6 @@
         public string Titulo { get; set; }
         public string Mensagem { get; set; }
         public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
-        public DateTime? DataExpiracao { get; set; }
+        public DateTime? DataEdicao { get; set; }
     }
 }
