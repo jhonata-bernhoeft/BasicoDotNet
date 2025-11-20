@@ -32,6 +32,14 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Ma
                 .IsRequired()
                 .IsUnicode(false)
                 .HasMaxLength(2147483647);
+            builder.Property(x => x.DataCriacao)
+                .HasColumnName(@"data_criacao")
+                .HasColumnType("datetime")
+                .IsRequired();
+            builder.Property(x => x.DataExpiracao)
+                .HasColumnName(@"data_expiracao")
+                .HasColumnType("datetime")
+                .IsRequired(false);
 
             InitializePartial(builder);
         }

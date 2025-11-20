@@ -13,11 +13,14 @@ namespace Bernhoeft.GRT.ContractWeb.Infra.Persistence.SqlServer.ContractStore.Re
         public AvisoRepository(IServiceProvider serviceProvider) : base(serviceProvider)
         {
         }
-
         public Task<List<AvisoEntity>> ObterTodosAvisosAsync(TrackingBehavior tracking = TrackingBehavior.Default, CancellationToken cancellationToken = default)
         {
             var query = tracking is TrackingBehavior.NoTracking ? Set.AsNoTrackingWithIdentityResolution() : Set;
             return query.ToListAsync();
         }
-    }
+        public Task<AvisoEntity> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return Set.FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+        }
+    }   
 }
