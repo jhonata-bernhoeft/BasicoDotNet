@@ -1,5 +1,6 @@
-﻿<Project>
+<Project>
   <PropertyGroup>
+    <SolutionDir Condition="'$(SolutionDir)' == ''">$(MSBuildThisFileDirectory)</SolutionDir>
     <OutputPath>$(SolutionDir)Build\$(MSBuildProjectName)\$(Configuration)\bin</OutputPath>
     <BaseIntermediateOutputPath>$(SolutionDir)Build\$(MSBuildProjectName)\$(Configuration)\obj</BaseIntermediateOutputPath>
     <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
