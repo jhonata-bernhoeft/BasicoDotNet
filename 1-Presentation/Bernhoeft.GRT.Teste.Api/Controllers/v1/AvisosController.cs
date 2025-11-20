@@ -93,5 +93,19 @@ namespace Bernhoeft.GRT.Teste.Api.Controllers.v1
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<object> GetAvisos(CancellationToken cancellationToken)
             => await Mediator.Send(new GetAvisosRequest(), cancellationToken);
+
+        /// <summary>
+        /// Deleta um Aviso por ID.
+        /// </summary>
+        /// <param name="id">Identificador do Aviso.</param>
+        /// <param name="cancellationToken"></param>
+        /// <returns>Resultado da deleção do Aviso.</returns>
+        /// <response code="200">Aviso deletado com sucesso.</response>
+        /// <response code="404">Aviso Não Encontrado.</response>
+        [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(DeleteAvisoResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<object> DeleteAviso([FromRoute] int id, CancellationToken cancellationToken)
+            => await Mediator.Send(new DeleteAvisoCommand { Id = id }, cancellationToken);
     }
 }
